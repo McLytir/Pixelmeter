@@ -1,0 +1,8 @@
+{
+  "name": "photomeasure",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,116 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #111a2c;
+  --card: #16213a;
+  --text: #e8eefc;
+  --muted: #93a4c3;
+  --accent: #6ea8fe;
+  --accent-2: #7ee7c8;
+  --danger: #ff7d7d;
+  --border: rgba(255, 255, 255, 0.08);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at top, #13203a 0%, var(--bg) 55%);
+  color: var(--text);
+}
+.topbar { padding: 20px 24px 8px; }
+.topbar h1 { margin: 0; font-size: 1.6rem; }
+.topbar p { margin: 6px 0 0; color: var(--muted); }
+.layout {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px 24px 24px;
+  align-items: start;
+}
+.sidebar, .content { min-width: 0; }
+.card {
+  background: color-mix(in srgb, var(--card) 92%, black 8%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  margin-bottom: 14px;
+}
+.card h2 { margin: 0; font-size: 1rem; }
+.dropzone { display: grid; gap: 10px; place-items: center; text-align: center; min-height: 118px; border: 1px dashed rgba(255,255,255,0.18); }
+.upload-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 14px; border-radius: 12px; background: var(--accent); color: #05111f; font-weight: 700; cursor: pointer;
+}
+.upload-button input { display: none; }
+.kv, .stats, .measurements { display: grid; gap: 8px; }
+.kv .item, .stats .item, .measurements .item {
+  padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.05);
+}
+.meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+label { display: grid; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+input, select, button { font: inherit; }
+input, select {
+  width: 100%; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(5,11,20,0.55); color: var(--text);
+}
+.actions, .row { display: flex; gap: 10px; align-items: center; }
+.actions.wrap { flex-wrap: wrap; }
+.row { justify-content: space-between; }
+button {
+  border: 0; border-radius: 12px; padding: 10px 14px; background: rgba(255,255,255,0.08); color: var(--text); cursor: pointer;
+}
+button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #03101b; font-weight: 700; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.reference-form { display: grid; gap: 10px; margin-top: 12px; }
+.hidden { display: none !important; }
+.status {
+  margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.04); color: var(--muted); border: 1px solid rgba(255,255,255,0.06);
+}
+.canvas-card { padding: 14px; }
+canvas {
+  display: block; border-radius: 16px; background: #09101d; border: 1px solid var(--border); cursor: crosshair; touch-action: none;
+}
+.image-viewport {
+  position: relative;
+  height: min(72vh, 820px);
+  overflow: auto;
+  border-radius: 16px;
+  background: #09101d;
+  border: 1px solid var(--border);
+}
+.image-viewport canvas {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+.rectified-viewport {
+  position: relative;
+  height: min(62vh, 760px);
+  overflow: auto;
+  border-radius: 16px;
+  background: #09101d;
+  border: 1px solid var(--border);
+}
+.rectified-viewport canvas {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  cursor: default;
+}
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 12px;
+}
+.zoom-label { display: flex; align-items: center; gap: 10px; width: 100%; }
+.zoom-label input { flex: 1; }
+.hint { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+.muted { color: var(--muted); }
+.measurements .item { display: grid; gap: 4px; }
+.measurements .label { font-weight: 700; }
+.measurements .sub { color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } .image-viewport, .rectified-viewport { height: min(55vh, 640px); } }

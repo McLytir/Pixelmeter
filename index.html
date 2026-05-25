@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhotoMeasure+</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>PhotoMeasure+</h1>
+      <p>Reference distance, draggable points, polygon area tracing, and perspective correction.</p>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="card dropzone" id="dropzone">
+          <label class="upload-button">
+            <input id="fileInput" type="file" accept="image/*" />
+            Choose photo
+          </label>
+          <p>or drag & drop an image here</p>
+        </section>
+
+        <section class="card">
+          <h2>Photo metadata</h2>
+          <div id="metadata" class="kv"></div>
+          <div class="meta-grid">
+            <label>Sensor width (mm)<input id="sensorWidth" type="number" step="0.01" min="0" /></label>
+            <label>Sensor height (mm)<input id="sensorHeight" type="number" step="0.01" min="0" /></label>
+            <label>Camera height<input id="cameraHeight" type="number" step="0.01" min="0" /></label>
+            <label>Distance to subject<input id="subjectDistance" type="number" step="0.01" min="0" /></label>
+          </div>
+          <div id="derivedStats" class="stats"></div>
+        </section>
+
+        <section class="card">
+          <h2>Tools</h2>
+          <div class="actions wrap">
+            <button id="referenceBtn" class="primary">Reference</button>
+            <button id="distanceBtn">Measure distance</button>
+            <button id="polygonBtn">Trace area</button>
+            <button id="perspectiveBtn">Perspective</button>
+            <button id="finishBtn">Finish</button>
+            <button id="clearToolBtn">Clear tool</button>
+            <button id="resetBtn">Reset all</button>
+          </div>
+          <div id="status" class="status">Load a photo to start.</div>
+          <div id="referenceForm" class="reference-form hidden">
+            <label>Known distance<input id="referenceValue" type="number" step="0.001" min="0" /></label>
+            <label>Unit
+              <select id="referenceUnit">
+                <option value="mm">mm</option>
+                <option value="cm">cm</option>
+                <option value="m">m</option>
+                <option value="in">in</option>
+              </select>
+            </label>
+            <button id="applyReferenceBtn" class="primary">Apply reference</button>
+          </div>
+          <div id="scaleInfo" class="stats muted"></div>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <h2>Measurements</h2>
+            <button id="exportBtn" disabled>Export CSV</button>
+          </div>
+          <div id="measurements" class="measurements"></div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <section class="card canvas-card">
+          <div class="row">
+            <h2>Main view</h2>
+            <div class="actions wrap">
+              <button id="mainFitBtn" disabled>Fit</button>
+              <button id="main100Btn" disabled>100%</button>
+            </div>
+          </div>
+          <div class="preview-toolbar">
+            <label class="zoom-label">Zoom <input id="mainZoom" type="range" min="0.1" max="2" step="0.05" value="1" /></label>
+            <span id="mainZoomValue" class="muted">100%</span>
+          </div>
+          <div id="mainViewport" class="image-viewport">
+            <canvas id="canvas"></canvas>
+          </div>
+          <div class="hint">Click to place points. Drag any handle. Use Fit/Zoom to see the whole photo.</div>
+        </section>
+
+        <section class="card canvas-card">
+          <div class="row">
+            <h2>Perspective-corrected preview</h2>
+            <div class="actions wrap">
+              <button id="warpBtn" disabled>Update warp</button>
+              <button id="downloadWarpBtn" disabled>Download PNG</button>
+              <button id="fitWarpBtn" disabled>Fit</button>
+            </div>
+          </div>
+          <div class="preview-toolbar">
+            <label class="zoom-label">Zoom <input id="warpZoom" type="range" min="0.1" max="2" step="0.05" value="1" /></label>
+            <span id="warpZoomValue" class="muted">100%</span>
+          </div>
+          <div id="rectifiedViewport" class="rectified-viewport">
+            <canvas id="rectifiedCanvas"></canvas>
+          </div>
+          <div class="hint">Use the 4-point perspective tool to flatten a plane. The full-size output is still downloadable.</div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
